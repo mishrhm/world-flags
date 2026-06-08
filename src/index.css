@@ -8,6 +8,8 @@
   --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
   --color-primary: #3d3d3d;
   ----color-card: #f0f0f0;
+
+  --shadow-3xl: 5px 6px 5px rgba(0, 0, 0, 0.2);
 }
 
 @layer utilities {

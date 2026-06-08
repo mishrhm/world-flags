@@ -23,7 +23,7 @@ export default function HeroSlider() {
         <div className=" my-5
         flex flex-col sm:flex-row gap-1
         mx-auto max-w-6xl">
-            <div className="bg-card sm:h-[25vh] h-[20vh] mx-4 lg:m-10 sm:m-4 m-2
+            <div className="bg-card sm:h-[25vh] h-[20vh] mx-4 sm:m-4 m-2
             border-2
             sm:flex-2 relative">
                 <div className="flex justify-center items-center">
@@ -46,7 +46,7 @@ export default function HeroSlider() {
                     </div>
                 </div>
             </div>
-            <div className="bg-card sm:h-[25vh] h-[10vh] mx-4 lg:m-10 sm:m-4 m-2
+            <div className="bg-card sm:h-[25vh] h-[10vh] mx-4 sm:m-4 m-2
             border-2
             sm:flex-1 order-first sm:order-1"></div>
         </div>
