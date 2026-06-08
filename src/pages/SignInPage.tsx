@@ -1,7 +1,10 @@
 
 import { useState } from "react";
-import { FaEyeSlash, FaFacebook, FaGoogle, FaLinkedin, FaTwitter } from "react-icons/fa6";
+import { FaEyeSlash } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
+import ErrorMessage from "../components/ErrorMessage";
+import OAuthButtons from "../components/OAuthButtons";
+import LogInImage from "../components/LogInImage";
 
 
 
@@ -87,14 +90,7 @@ function SignInForm() {
                             className="w-8 h-8 outline-2 rounded-none my-4 pr-2 accent-primary" />
                         <span className="font-semibold">Keep me signed in</span>
                     </div>
-                    <div>
-                        {errorMessage && (
-                            <div className="bg-red-200 p-4 my-2 text-red-800 font-semibold
-                             self-start animate-[fadeIn_1s_ease-out]">
-                                <p>{errorMessage}</p>
-                            </div>
-                        )}
-                    </div>
+                    <ErrorMessage errorMessage={errorMessage} />
                     <div className="my-4">
                         <button
                             type="submit"
@@ -110,40 +106,3 @@ function SignInForm() {
     </div>;
 }
 
-function LogInImage() {
-    return <div>
-        <img src="/login_image.png" alt="login_image_placeholder" />
-    </div>
-}
-
-
-function OAuthButtons() {
-    return (
-        <div>
-
-            <div className="flex justify-center items-center my-2">
-                <hr className="flex-1" />
-                <p className="px-4 text-sm font-semibold">Or Sign in with</p>
-                <hr className="flex-1" />
-            </div>
-            <div className="flex justify-evenly my-4">
-                <div className="sign-in-icons">
-                    <FaGoogle size={32}></FaGoogle>
-
-                </div>
-                <div className="sign-in-icons">
-                    <FaFacebook size={32}></FaFacebook>
-
-                </div>
-                <div className="sign-in-icons">
-                    <FaLinkedin size={32}></FaLinkedin>
-
-                </div>
-                <div className="sign-in-icons">
-
-                    <FaTwitter size={32}></FaTwitter>
-                </div>
-            </div>
-        </div>
-    )
-}
