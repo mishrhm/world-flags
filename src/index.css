@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@import "@fontsource/noto-sans/400.css";
+@import "@fontsource/noto-sans/600.css";
+@import "@fontsource/noto-sans/900.css";
+
+@theme {
+  --font-sans: "Noto Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #3d3d3d;
+}
+
+@layer utilities {
+  .sign-in-icons {
+    @apply border-2 rounded-full p-2  text-zinc-500;
+  }
+  .cred-input-field {
+    @apply border-2 border-[#3E3E3E] p-3 my-1 min-w-50 placeholder-[#3E3E3E] font-semibold;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply min-h-screen bg-white text-primary;
+  }
+
+  h2 {
+    @apply text-2xl font-black  text-primary sm:text-5xl my-2;
+    font-family: Noto Sans;
+    font-weight: 600;
+    font-style: Bold;
+    font-size: 32px;
+    leading-trim: NONE;
+    line-height: 42px;
+    letter-spacing: 0%;
+  }
+
+  h4 {
+    @apply text-xl font-black  text-primary my-2;
+    font-family: Noto Sans;
+    font-weight: 400;
+    font-style: Bold;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  span {
+    font-family: Noto Sans;
+  }
+
+  span {
+    @apply font-semibold text-[16px];
+  }
+}
