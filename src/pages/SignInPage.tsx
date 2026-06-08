@@ -71,7 +71,7 @@ function SignInForm() {
                         onChange={(e) => setUserName(e.target.value)}
                         type="text" name="Username" placeholder="Username or Email" value={userName} />
                     <div className="flex w-full relative justify-center items-center">
-                        <input className="cred-input-field w-full pr-10"
+                        <input className="cred-input-field w-full"
                             onChange={(e) => setPassword(e.target.value)}
                             type={showPassword ? "text" : "password"}
                             name="Password" placeholder="Password" value={password} />
@@ -104,29 +104,7 @@ function SignInForm() {
                         </button>
                     </div>
                 </form>
-                <div className="flex justify-center items-center my-2">
-                    <hr className="flex-1" />
-                    <p className="px-4 text-sm font-semibold">Or Sign in with</p>
-                    <hr className="flex-1" />
-                </div>
-                <div className="flex justify-evenly my-4">
-                    <div className="sign-in-icons">
-                        <FaGoogle size={32}></FaGoogle>
-
-                    </div>
-                    <div className="sign-in-icons">
-                        <FaFacebook size={32}></FaFacebook>
-
-                    </div>
-                    <div className="sign-in-icons">
-                        <FaLinkedin size={32}></FaLinkedin>
-
-                    </div>
-                    <div className="sign-in-icons">
-
-                        <FaTwitter size={32}></FaTwitter>
-                    </div>
-                </div>
+                <OAuthButtons />
             </div>
         </div>
     </div>;
@@ -138,3 +116,34 @@ function LogInImage() {
     </div>
 }
 
+
+function OAuthButtons() {
+    return (
+        <div>
+
+            <div className="flex justify-center items-center my-2">
+                <hr className="flex-1" />
+                <p className="px-4 text-sm font-semibold">Or Sign in with</p>
+                <hr className="flex-1" />
+            </div>
+            <div className="flex justify-evenly my-4">
+                <div className="sign-in-icons">
+                    <FaGoogle size={32}></FaGoogle>
+
+                </div>
+                <div className="sign-in-icons">
+                    <FaFacebook size={32}></FaFacebook>
+
+                </div>
+                <div className="sign-in-icons">
+                    <FaLinkedin size={32}></FaLinkedin>
+
+                </div>
+                <div className="sign-in-icons">
+
+                    <FaTwitter size={32}></FaTwitter>
+                </div>
+            </div>
+        </div>
+    )
+}
