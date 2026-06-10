@@ -1,18 +1,43 @@
-export default
-    function MainGrid() {
+import { useCountrySelector } from "../app/hooks";
+import type { CountriesState } from "../app/types";
 
-    const countries = [1, 2, 3, 4, 5, 6, 7, 8]
+
+export default function MainGrid() {
+
+    const { countries, error, status, selectedContinent }: CountriesState = useCountrySelector((state) => state.countriesReducer);
+
+    if (error) {
+        return <div>{error}</div>
+    }
+
+    if (status === 'failed') {
+        return <div>API Response failed</div>
+    }
+
+    if (status === 'loading') {
+        return <div>Loading...</div>
+    }
+
+    if (status === 'idle') {
+        return <div>Currently idle</div>
+    }
+
+    const filteredCountries = selectedContinent === 'All' ? countries : countries.filter((c) => c.region === selectedContinent);
 
     return (
         <div className="mx-4">
             <div className="grid sm:grid-cols-2 gap-4 mx-auto max-w-6xl">
-                {countries.map((e) => {
+                {filteredCountries.map((e) => {
                     return (
-                        <div key={e}
+                        <div key={e.flag}
                             className="mx-1 bg-card border-2 text-center h-[10vh]
                            shadow-3xl
                             "
-                        >{e}</div>
+                        >
+                            <img src={e.flag}
+                                className="w-40"
+                                alt={`${e.name}'s Flag`} />
+                        </div>
                     );
                 })}
             </div>

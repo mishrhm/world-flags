@@ -1,8 +1,11 @@
-import { useState } from "react"
+
+import { useCountryDispatch, useCountrySelector } from "../app/hooks"
+import { setContinent } from "../features/countriesSlice";
 
 export default function ContinentFilters() {
 
-    const [selectedContinent, setContinent] = useState("All")
+    const dispatch = useCountryDispatch();
+    const { selectedContinent } = useCountrySelector((state) => state.countriesReducer);
 
     const availableContinents: string[] = [
         "All",
@@ -18,7 +21,7 @@ export default function ContinentFilters() {
                     : "text-primary text-sm"} cursor-pointer`
             }
                 key={c}
-                onClick={() => setContinent(c)}
+                onClick={() => dispatch(setContinent(c))}
             >{c}</h6>
         })}
     </div>
